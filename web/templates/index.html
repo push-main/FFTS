@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FFTS — Forensic Document Tracking</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+</head>
+<body>
+  <div class="layout">
+    <header class="header">
+      <div class="brand">
+        <span class="brand-icon" aria-hidden="true">⛓</span>
+        <div>
+          <h1>Forensic Document Tracking</h1>
+          <p class="tagline">SHA-256 fingerprints · hash-chained audit · RSA signatures</p>
+        </div>
+      </div>
+      <div class="audit-status" id="auditStatus">
+        <span class="pulse"></span>
+        <span>Checking audit log…</span>
+      </div>
+    </header>
+
+    <main class="grid">
+      <section class="panel">
+        <h2>Upload document</h2>
+        <p class="hint">Registers a fingerprint and signs an UPLOAD event in the audit log.</p>
+        <form id="uploadForm" class="dropzone" enctype="multipart/form-data">
+          <input type="file" id="uploadFile" name="file" hidden />
+          <div class="dropzone-inner" id="uploadDrop">
+            <p>Drop a file here or <button type="button" class="link-btn" id="uploadBrowse">browse</button></p>
+            <p class="file-name" id="uploadFileName"></p>
+          </div>
+          <button type="submit" class="btn primary" disabled id="uploadSubmit">Upload &amp; fingerprint</button>
+        </form>
+      </section>
+
+      <section class="panel">
+        <h2>Verify external file</h2>
+        <p class="hint">Check a leaked or copied file against the registry (no vault access).</p>
+        <form id="verifyForm" class="dropzone" enctype="multipart/form-data">
+          <input type="file" id="verifyFile" name="file" hidden />
+          <div class="dropzone-inner" id="verifyDrop">
+            <p>Drop a file or <button type="button" class="link-btn" id="verifyBrowse">browse</button></p>
+            <p class="file-name" id="verifyFileName"></p>
+          </div>
+          <button type="submit" class="btn" disabled id="verifySubmit">Verify authenticity</button>
+        </form>
+        <div id="verifyResult" class="result hidden"></div>
+      </section>
+
+      <section class="panel span-2">
+        <div class="panel-head">
+          <h2>Document registry</h2>
+          <button type="button" class="btn ghost" id="refreshDocs">Refresh</button>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Filename</th>
+                <th>State</th>
+                <th>SHA-256</th>
+                <th>Uploaded</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="docTableBody">
+              <tr><td colspan="5" class="empty">Loading…</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="panel span-2">
+        <div class="panel-head">
+          <h2>Audit log</h2>
+          <button type="button" class="btn ghost" id="refreshAudit">Verify chain</button>
+        </div>
+        <div id="auditIssues" class="issues hidden"></div>
+        <div class="table-wrap audit-table">
+          <table>
+            <thead>
+              <tr>
+                <th>Time</th>
+                <th>Event</th>
+                <th>Document</th>
+                <th>Prev hash</th>
+                <th>Entry hash</th>
+              </tr>
+            </thead>
+            <tbody id="auditTableBody">
+              <tr><td colspan="5" class="empty">Loading…</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div id="toast" class="toast hidden" role="status"></div>
+
+  <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>
